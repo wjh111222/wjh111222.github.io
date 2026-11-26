@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="根据参考图制作的手机交易明细界面演示，支持上下滑动。">
+  <title>明细 · 界面演示</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif; color: #242424; background: #eee; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; -webkit-tap-highlight-color: transparent; }
+    button, a { touch-action: manipulation; }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #75a8eb; outline-offset: 4px; }
+    a { color: inherit; }
+    [hidden] { display: none !important; }
+    .app { width: 100%; max-width: 540px; margin: 0 auto; min-height: 100svh; background: #fff; container-type: inline-size; }
+    .navbar { position: sticky; top: 0; z-index: 5; height: calc(max(48px, 11.85cqw) + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; background: #fff; }
+    .navbar h1 { margin: 0; text-align: center; font-size: max(18px, 4.62cqw); line-height: 1.2; font-weight: 700; }
+    .back { width: 44px; height: 44px; margin-left: 1.5cqw; display: grid; place-items: center; text-decoration: none; }
+    .back::before { content: ""; width: 11px; height: 11px; border-left: 2.2px solid #242424; border-bottom: 2.2px solid #242424; transform: rotate(45deg); }
+    .demo-label { font-size: 10px; font-weight: 400; color: #999; text-align: center; letter-spacing: 1px; }
+    .amount-panel { padding: 7.2cqw 4.4444cqw 6cqw; border-bottom: 1px solid #f2f2f2; }
+    .amount-label { margin: 0; color: #383838; font-size: max(15px, 4.075cqw); line-height: 1.5; font-weight: 400; }
+    .amount { margin: 5.2cqw 0 0; font-size: 8.15cqw; line-height: 1.2; letter-spacing: -.05cqw; font-weight: 700; color: #303030; font-variant-numeric: tabular-nums; }
+    .fields { margin: 0; }
+    .row { display: grid; grid-template-columns: 27.5cqw minmax(0, 1fr); align-items: start; min-height: 12.2222cqw; padding: 3.5cqw 4.4444cqw; line-height: 1.35; }
+    .row dt { color: #6d6d6d; font-size: max(14px, 3.8cqw); font-weight: 400; }
+    .row dd { min-width: 0; margin: 0; font-size: max(14px, 3.982cqw); font-weight: 700; }
+    .name { white-space: nowrap; }
+    .account-value { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; white-space: nowrap; }
+    .account-number, time { font-variant-numeric: tabular-nums; }
+    .account-number { letter-spacing: -.025em; }
+    .view-account { margin: -10px 0; padding: 10px 0; border: 0; background: transparent; color: #0069dd; font-weight: 700; font-size: inherit; white-space: nowrap; }
+    .section-gap { height: 2.2222cqw; background: #f5f5f5; }
+    .long-row { min-height: 17.9cqw; }
+    .memo-row { min-height: 12.2222cqw; }
+    time { white-space: nowrap; word-spacing: -.15em; }
+    .info { background: #f5f5f5; padding: 6.6cqw 4.4444cqw 7cqw; }
+    .info p { margin: 0; color: #6d6d6d; font-size: max(14px, 3.8cqw); line-height: 1.5; overflow-wrap: anywhere; }
+    .recommendations { padding: 3.5cqw 4.4444cqw 0; }
+    .recommendation-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 3.7cqw; }
+    .recommendation-heading h2 { margin: 0; font-size: max(17px, 4.62cqw); line-height: 1.4; font-weight: 700; }
+    .refresh { display: flex; align-items: center; gap: 5px; min-height: 32px; margin: -4px -2px; padding: 4px 2px; color: #707070; font-size: max(14px, 3.8cqw); font-weight: 400; background: transparent; border: 0; }
+    .refresh-icon { font-family: Arial, sans-serif; font-size: 1.45em; line-height: 1; font-weight: 400; }
+    .reference-banner { position: relative; width: 100%; aspect-ratio: 984 / 82; overflow: hidden; border-radius: 4px 4px 0 0; background: #77b8e4; }
+    .reference-banner img { position: absolute; left: -4.878049%; top: 0; width: 109.756098%; max-width: none; height: auto; transform: translateY(-94.453925%); }
+    .article-banner { display: flex; align-items: center; justify-content: space-between; min-height: 8.3333cqw; padding: 7px 10px; border-radius: 4px; background: #e6f2fa; color: #1c5482; font-size: max(11px, 3cqw); text-decoration: none; }
+    .article-banner span:last-child { font-size: .85em; white-space: nowrap; }
+    .article-banner.warm { color: #5a684d; background: #f0f2e6; }
+    .page-footer { display: flex; align-items: center; justify-content: space-between; padding: 19px 4.4444cqw max(27px, env(safe-area-inset-bottom, 0px)); font-size: 11px; color: #999; line-height: 1.5; }
+    .page-footer a { padding: 8px 0 8px 8px; text-decoration: none; }
+    dialog { position: fixed; inset: auto 0 0; width: min(100%, 540px); max-width: 540px; max-height: 80svh; padding: 0; margin: auto auto 0; border: 0; border-radius: 18px 18px 0 0; color: #333; background: #fff; overflow: auto; }
+    dialog::backdrop { background: #20232c66; }
+    .sheet { padding: 20px 20px max(24px, env(safe-area-inset-bottom, 0px)); }
+    .sheet-heading { display: flex; justify-content: space-between; align-items: center; }
+    .sheet h2 { margin: 0; font-size: 18px; }
+    .close { display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 50%; background: #f5f5f5; color: #888; font-size: 23px; font-weight: 400; }
+    .sheet-account { padding: 20px 0 12px; margin: 0; font-size: 25px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .sheet-company { margin: 0 0 18px; font-size: 14px; line-height: 1.6; }
+    .sheet-note { margin: 0; color: #888; font-size: 13px; line-height: 1.7; }
+    .confirm { width: 100%; min-height: 46px; margin-top: 22px; border: 0; border-radius: 6px; color: #fff; background: #0869d5; font-size: 16px; }
+    @media (min-width: 560px) { .app { box-shadow: 0 0 40px #00000008; } }
+    @media (max-width: 359px) {
+      .row { grid-template-columns: 26.2cqw minmax(0, 1fr); }
+      .row dd, .row dt { font-size: 13px; }
+      .account-value { gap: 4px; }
+      .view-account { font-size: 12px; }
+      .navbar h1 { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="navbar">
+      <a class="back" href="/" id="back-button" aria-label="返回"></a>
+      <h1>明细</h1>
+      <span class="demo-label">演示</span>
+    </header>
+
+    <main>
+      <section class="amount-panel" aria-labelledby="amount-label">
+        <h2 class="amount-label" id="amount-label">支出金额 (人民币元)</h2>
+        <p class="amount">6,410.00</p>
+      </section>
+
+      <dl class="fields" aria-label="对方信息">
+        <div class="row">
+          <dt>对方名称</dt>
+          <dd class="name">广州番禺职业技术学院</dd>
+        </div>
+        <div class="row">
+          <dt>对方账号</dt>
+          <dd class="account-value"><span class="account-number">6522******0078</span><button class="view-account" id="view-account" type="button" aria-haspopup="dialog" aria-controls="account-dialog">查看账号</button></dd>
+        </div>
+      </dl>
+
+      <div class="section-gap" aria-hidden="true"></div>
+
+      <dl class="fields" aria-label="交易信息">
+        <div class="row">
+          <dt>交易时间</dt>
+          <dd><time datetime="2025-08-11T11:31:51+08:00">2025/08/11 11:31:51</time></dd>
+        </div>
+        <div class="row">
+          <dt>记账时间</dt>
+          <dd><time datetime="2025-08-11T11:31:51+08:00">2025/08/11 11:31:51</time></dd>
+        </div>
+        <div class="row">
+          <dt>交易类型</dt>
+          <dd>扣费</dd>
+        </div>
+        <div class="row long-row">
+          <dt>交易后余<br>额</dt>
+          <dd>人民币元128.77</dd>
+        </div>
+        <div class="row long-row">
+          <dt>交易渠道/<br>场所</dt>
+          <dd>柜台</dd>
+        </div>
+        <div class="row memo-row">
+          <dt>附言</dt>
+          <dd>2025年8月11日扣学费</dd>
+        </div>
+      </dl>
+
+      <aside class="info" aria-label="时间说明">
+        <p>“交易时间”为该笔交易的提交时间；“记账时间”为后台系统对该笔交易的实际处理时间。</p>
+      </aside>
+
+      <section class="recommendations" aria-labelledby="recommendation-title">
+        <div class="recommendation-heading">
+          <h2 id="recommendation-title">更多推荐</h2>
+          <button class="refresh" id="refresh-recommendation" type="button" aria-label="换一换推荐"><span class="refresh-icon" aria-hidden="true">⟳</span>换一换</button>
+        </div>
+        <div id="recommendation-content" aria-live="polite">
+          <div class="reference-banner" role="img" aria-label="参考图中的推荐横幅">
+            <img src="./reference.jpg" alt="" aria-hidden="true" width="1080" height="2344">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer"><span>参考图界面演示</span><a href="/">返回个人网站</a></footer>
+  </div>
+
+  <dialog id="account-dialog" aria-labelledby="account-title">
+    <div class="sheet">
+      <div class="sheet-heading"><h2 id="account-title">对方账号</h2><button class="close" id="close-account" type="button" aria-label="关闭账号信息">×</button></div>
+      <p class="sheet-account">6522******0078</p>
+      <p class="sheet-company">广州番禺职业技术学院</p>
+      <p class="sheet-note">参考图提供了以上脱敏账号。</p>
+      <button class="confirm" id="confirm-account" type="button">我知道了</button>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+      const accountDialog = document.getElementById('account-dialog');
+      const accountButton = document.getElementById('view-account');
+      accountButton.addEventListener('click', () => {
+        document.body.style.overflow = 'hidden';
+        accountDialog.showModal();
+      });
+      ['close-account', 'confirm-account'].forEach(id => {
+        document.getElementById(id).addEventListener('click', () => accountDialog.close());
+      });
+      accountDialog.addEventListener('close', () => {
+        document.body.style.overflow = '';
+        accountButton.focus({ preventScroll: true });
+      });
+      accountDialog.addEventListener('click', event => {
+        const bounds = accountDialog.getBoundingClientRect();
+        if (event.target === accountDialog && (event.clientY < bounds.top || event.clientX < bounds.left || event.clientX > bounds.right)) {
+          accountDialog.close();
+        }
+      });
+      document.getElementById('back-button').addEventListener('click', event => {
+        if (document.referrer && new URL(document.referrer).origin === location.origin) {
+          event.preventDefault();
+          history.back();
+        }
+      });
+      const recommendation = document.getElementById('recommendation-content');
+      const referenceBanner = recommendation.innerHTML;
+      const recommendations = [
+        referenceBanner,
+        '<a class="article-banner" href="/2026/11/23/八条反直觉社媒建议/">8条反直觉社媒建议<span>阅读笔记 ↗</span></a>',
+        '<a class="article-banner warm" href="/2026/11/20/内容策略七讲/">让别人追不上的7条内容策略<span>阅读笔记 ↗</span></a>'
+      ];
+      let recommendationIndex = 0;
+      document.getElementById('refresh-recommendation').addEventListener('click', () => {
+        recommendationIndex = (recommendationIndex + 1) % recommendations.length;
+        recommendation.innerHTML = recommendations[recommendationIndex];
+      });
+    })();
+  </script>
+</body>
+</html>
