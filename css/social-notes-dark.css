@@ -1,0 +1,183 @@
+/* ==========================================================================
+   Social Notes Unified Dark-Purple Design System
+   Shared across all standalone HTML study notes under /topics/social/
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Core Surfaces */
+  --sn-bg: #090712;
+  --sn-panel: #141026;
+  --sn-panel-2: #18122d;
+  --sn-panel-hover: #1d1636;
+  --sn-surface-soft: rgba(20, 16, 38, 0.72);
+
+  /* Borders */
+  --sn-line: #302444;
+  --sn-line-strong: #4b316c;
+  --sn-line-subtle: rgba(255, 255, 255, 0.08);
+
+  /* Typography Colors */
+  --sn-text: #eeeaf7;
+  --sn-text-body: #d2c9df;
+  --sn-muted: #b5acc9;
+  --sn-faint: #8f84a8;
+
+  /* Brand & Semantic Accents */
+  --sn-purple: #c591ff;
+  --sn-purple-deep: #a855f7;
+  --sn-blue: #80b0ff;
+  --sn-blue-deep: #3b82f6;
+  --sn-green: #78dfbb;
+  --sn-green-deep: #10b981;
+  --sn-green-bg: #101a1c;
+  --sn-green-line: #25413c;
+  --sn-amber: #f2c57d;
+  --sn-amber-deep: #f59e0b;
+  --sn-amber-bg: #211a15;
+  --sn-amber-line: #4b3a29;
+  --sn-red: #ff7a8a;
+  --sn-red-deep: #ef4444;
+  --sn-red-bg: #22121b;
+  --sn-red-line: #54283b;
+  --sn-cyan: #67d8ef;
+
+  /* Legacy / Page-variable Aliases (ensures uniform palette across all 10 pages) */
+  --bg: var(--sn-bg);
+  --bg-dark: var(--sn-bg);
+  --bg-card: var(--sn-panel);
+  --bg-card-hover: var(--sn-panel-hover);
+  --panel: var(--sn-panel);
+  --panel2: var(--sn-panel-2);
+  --card: var(--sn-panel);
+  --line: var(--sn-line);
+  --border-color: var(--sn-line);
+  --text: var(--sn-text);
+  --text-main: var(--sn-text);
+  --ink: var(--sn-text);
+  --muted: var(--sn-muted);
+  --text-muted: var(--sn-muted);
+  --ink-soft: var(--sn-muted);
+  --purple: var(--sn-purple);
+  --accent-purple: var(--sn-purple-deep);
+  --accent: var(--sn-purple);
+  --accent-soft: rgba(168, 85, 247, 0.16);
+  --blue: var(--sn-blue);
+  --accent-blue: var(--sn-blue-deep);
+  --green: var(--sn-green);
+  --accent-green: var(--sn-green-deep);
+  --teal: var(--sn-green);
+  --teal-soft: var(--sn-green-bg);
+  --amber: var(--sn-amber);
+  --accent-amber: var(--sn-amber-deep);
+  --gold: var(--sn-amber);
+  --gold-soft: var(--sn-amber-bg);
+  --accent-red: var(--sn-red-deep);
+
+  /* Layout & Typography */
+  --sn-font: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font: var(--sn-font);
+  --sn-max-width: 1140px;
+  --sn-radius: 16px;
+  --sn-radius-sm: 12px;
+  --radius: var(--sn-radius);
+
+  /* Gradients */
+  --sn-hero-gradient: linear-gradient(100deg, #d6adff 5%, #a98cff 48%, #80b0ff 90%);
+  --sn-title-gradient: linear-gradient(135deg, #ffffff 0%, #d8b4fe 52%, #80b0ff 100%);
+  --sn-highlight-bg: linear-gradient(120deg, #241537, #111329);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--sn-bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--sn-font);
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--sn-text);
+  background-color: var(--sn-bg);
+  background-image:
+    radial-gradient(ellipse 900px 580px at 50% -90px, #281542 0%, transparent 72%),
+    radial-gradient(circle at 88% 82%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+  background-attachment: scroll;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(197, 145, 255, 0.28);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sn-blue);
+  outline-offset: 4px;
+}
+
+a {
+  color: var(--sn-purple);
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+/* Unified Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0919;
+}
+::-webkit-scrollbar-thumb {
+  background: #302444;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4b316c;
+}
+
+/* Back-to-top floating button (used by several notes) */
+button#top {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #241537, #141026);
+  color: var(--sn-purple);
+  border: 1px solid var(--sn-line-strong);
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  z-index: 30;
+}
+button#top.show {
+  opacity: 0.92;
+  pointer-events: auto;
+}
+button#top:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  border-color: var(--sn-purple);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
